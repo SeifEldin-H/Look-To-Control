@@ -297,8 +297,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d6a91c04b5c17a799beec4cfbe92ed5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SmartDoorLock
-  objectId: door_lock
-  bolt: {fileID: 532098065}
+  objectId: door
+  bolt: {fileID: 0}
   boltAxis: {x: 1, y: 0, z: 0}
   boltTravel: 0.05
   boltDuration: 0.3
@@ -663,11 +663,6 @@ MonoBehaviour:
   boltTravel: 0.05
   boltDuration: 0.3
   clickSound: {fileID: 0}
---- !u!4 &532098065 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2662579032001207623, guid: 625a16b402cfd487494f48992994e27e, type: 3}
-  m_PrefabInstance: {fileID: 4384326241555691564}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &669702201
 GameObject:
   m_ObjectHideFlags: 0
@@ -1413,6 +1408,7 @@ GameObject:
   - component: {fileID: 1735210238}
   - component: {fileID: 1735210237}
   - component: {fileID: 1735210236}
+  - component: {fileID: 1735210239}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -1432,7 +1428,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f2043a92207cd45195ca6540325d483, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CommandServer
-  port: 8787
+  port: 9000
   router: {fileID: 0}
 --- !u!114 &1735210237
 MonoBehaviour:
@@ -1462,6 +1458,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1735210239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735210235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8caf00dbe7e741f0aac49039cb7d2eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UdpEventReceiver
+  port: 9000
+  router: {fileID: 0}
+  mappings:
+  - pythonId: lights
+    unityId: lamp_floor
+  - pythonId: tv
+    unityId: tv_wall
+  - pythonId: speaker
+    unityId: speaker
+  - pythonId: fan
+    unityId: fan_ceiling
+  - pythonId: door_lock
+    unityId: door_lock
 --- !u!1 &1783572213
 GameObject:
   m_ObjectHideFlags: 0
@@ -2327,6 +2348,10 @@ PrefabInstance:
     - target: {fileID: 4939541987931323387, guid: 625a16b402cfd487494f48992994e27e, type: 3}
       propertyPath: m_LocalPosition.z
       value: -1.98121
+      objectReference: {fileID: 0}
+    - target: {fileID: 5228129343188925087, guid: 625a16b402cfd487494f48992994e27e, type: 3}
+      propertyPath: m_Name
+      value: DoorHandle_1
       objectReference: {fileID: 0}
     - target: {fileID: 7238806905545697054, guid: 625a16b402cfd487494f48992994e27e, type: 3}
       propertyPath: m_LocalPosition.x
