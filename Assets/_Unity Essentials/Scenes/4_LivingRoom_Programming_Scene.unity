@@ -1523,6 +1523,7 @@ GameObject:
   - component: {fileID: 1735210237}
   - component: {fileID: 1735210236}
   - component: {fileID: 1735210239}
+  - component: {fileID: 1735210240}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -1584,7 +1585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8caf00dbe7e741f0aac49039cb7d2eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UdpEventReceiver
-  port: 8787
+  port: 9000
   router: {fileID: 0}
   mappings:
   - pythonId: lights
@@ -1597,6 +1598,25 @@ MonoBehaviour:
     unityId: fan_ceiling
   - pythonId: door_lock
     unityId: door_lock
+--- !u!114 &1735210240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735210235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97cf26b8dca74436c88a189538148a82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrameStreamer
+  sourceCamera: {fileID: 7780365133065174056}
+  width: 640
+  height: 480
+  fps: 30
+  jpegQuality: 75
+  port: 8788
+  localOnly: 1
 --- !u!1 &1741389381
 GameObject:
   m_ObjectHideFlags: 0
